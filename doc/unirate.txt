@@ -1,0 +1,52 @@
+*unirate.txt*  Currency conversion and exchange rates in Vim
+
+Author:  UniRate API <rob@unirateapi.com>
+License: MIT
+Website: https://unirateapi.com
+
+==============================================================================
+INTRODUCTION                                                    *unirate*
+
+Look up live exchange rates and convert amounts without leaving Vim. Data
+comes from the UniRate API (https://unirateapi.com); the free tier covers
+current rates and conversion for 170+ currencies. Requires `curl`.
+
+==============================================================================
+SETUP                                                     *unirate-setup*
+
+Get a free API key at https://unirateapi.com and either export it:
+>
+    export UNIRATE_API_KEY=your-key
+<
+or set it in your vimrc:
+>
+    let g:unirate_api_key = 'your-key'
+<
+==============================================================================
+COMMANDS                                               *unirate-commands*
+
+:UniRate {from} {to}                                          *:UniRate*
+        Echo the current rate, e.g. `:UniRate USD EUR`.
+
+:UniRate {amount} {from} {to}
+        Echo a converted amount, e.g. `:UniRate 250 GBP JPY`.
+
+:UniRateReplace {to}                                   *:UniRateReplace*
+        Replace the number under the cursor, read as an amount in
+        |g:unirate_base|, with the converted amount in {to}.
+
+==============================================================================
+FUNCTIONS                                             *unirate-functions*
+
+unirate#Rate({from}, {to})              Returns the rate as a Float.
+unirate#Convert({amount}, {from}, {to}) Returns the converted Float.
+
+Both throw an error starting with "UniRate:" on failure.
+
+==============================================================================
+OPTIONS                                                 *unirate-options*
+
+*g:unirate_api_key*   API key (default: $UNIRATE_API_KEY)
+*g:unirate_base*      Source currency for |:UniRateReplace| (default: USD)
+
+ vim:tw=78:ts=8:ft=help:norl:
